@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: distributed-job-scheduler
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobscheduler}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+server:
+  port: ${SERVER_PORT:8080}
+
+scheduler:
+  poll-interval-ms: ${SCHEDULER_POLL_INTERVAL_MS:5000}
+  lock-ttl-seconds: ${SCHEDULER_LOCK_TTL_SECONDS:10}
+  max-attempts: ${SCHEDULER_MAX_ATTEMPTS:3}
+  retry-backoff-ms: ${SCHEDULER_RETRY_BACKOFF_MS:1000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
